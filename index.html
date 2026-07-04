@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de Ideia — Mestrado Profissional em Ensino em Ciências da Saúde e do Meio Ambiente</title>
+<meta name="description" content="Formulário de diagnóstico para transformar ideias acadêmicas em produtos educacionais digitais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#0D1512;
+    --paper-raised:#141F1A;
+    --ink:#E9EFEA;
+    --ink-soft:#93A69C;
+    --teal:#2FB595;
+    --teal-deep:#7FDCC0;
+    --ochre:#E3B15E;
+    --clay:#D08079;
+    --line:#243530;
+    --focus:#2FB595;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; color-scheme:dark;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--teal); color:#fff;}
+
+  a{color:var(--teal-deep);}
+
+  /* progress bar */
+  #progress-track{
+    position:fixed; top:0; left:0; right:0; height:3px;
+    background:rgba(15,107,92,0.12); z-index:100;
+  }
+  #progress-fill{
+    height:100%; width:0%; background:var(--teal);
+    transition:width .15s ease-out;
+  }
+
+  header.hero{
+    max-width:760px; margin:0 auto; padding:72px 24px 40px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--teal-deep); margin:0 0 18px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(30px, 5vw, 44px);
+    line-height:1.08;
+    letter-spacing:-.01em;
+    margin:0 0 20px;
+    color:var(--ink);
+  }
+  .lede{
+    font-size:17px; color:var(--ink-soft); max-width:56ch; margin:0 0 8px;
+  }
+  .meta-line{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);
+    margin-top:28px; padding-top:18px; border-top:1px solid var(--line);
+  }
+
+  /* signature pulse->leaf divider */
+  .pulse-leaf{ width:100%; max-width:420px; height:44px; margin:8px 0 0; display:block; }
+  .pulse-leaf path{ fill:none; stroke:var(--teal); stroke-width:1.6; }
+  .pulse-leaf .vein{ stroke:var(--ochre); stroke-width:1.1; }
+
+  form{
+    max-width:760px; margin:0 auto; padding:0 24px 140px;
+  }
+
+  section.block{
+    padding:48px 0;
+    border-top:1px solid var(--line);
+  }
+  section.block:first-of-type{ border-top:1px solid var(--line); }
+
+  .block-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:22px; }
+  .block-num{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--ochre);
+    letter-spacing:.05em;
+  }
+  .block-title{
+    font-family:'Fraunces', serif; font-weight:600; font-size:22px; color:var(--ink);
+    margin:0;
+  }
+  .block-sub{ font-size:14px; color:var(--ink-soft); margin:-14px 0 24px; }
+
+  .field{ margin-bottom:26px; }
+  .field:last-child{ margin-bottom:0; }
+  label.q{
+    display:block; font-size:15px; font-weight:500; color:var(--ink);
+    margin-bottom:9px;
+  }
+  .hint{ display:block; font-size:13px; color:var(--ink-soft); font-weight:400; margin-top:3px; }
+
+  input[type="text"], input[type="email"], textarea{
+    width:100%; font-family:inherit; font-size:15px; color:var(--ink);
+    background:var(--paper-raised);
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:12px 14px;
+  }
+  textarea{ min-height:88px; resize:vertical; }
+  input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--focus); outline-offset:1px; border-color:var(--focus);
+  }
+
+  fieldset{ border:none; margin:0; padding:0; }
+  .options{ display:flex; flex-direction:column; gap:9px; }
+  .opt{
+    display:flex; align-items:flex-start; gap:10px;
+    background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:var(--radius); padding:11px 14px; cursor:pointer;
+    font-size:14.5px; transition:border-color .12s ease;
+  }
+  .opt:hover{ border-color:var(--teal); }
+  .opt input{ margin-top:3px; accent-color:var(--teal); flex-shrink:0; }
+  .opt-inline-input{
+    margin-top:8px; margin-left:24px; width:calc(100% - 24px);
+  }
+
+  .row-2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:560px){ .row-2{ grid-template-columns:1fr; } }
+
+  .submit-zone{ padding-top:52px; border-top:1px solid var(--line); }
+  .submit-zone p.note{ font-size:13.5px; color:var(--ink-soft); margin-top:10px; }
+
+  button{
+    font-family:inherit; cursor:pointer; border:none; border-radius:var(--radius);
+  }
+  .btn-primary{
+    background:var(--teal); color:#0A130F; font-size:15.5px; font-weight:600;
+    padding:14px 28px; width:100%;
+  }
+  .btn-primary:hover{ background:var(--teal-deep); }
+
+  #result-panel{
+    display:none; margin-top:28px; padding:26px; background:var(--paper-raised);
+    border:1px solid var(--line); border-left:3px solid var(--teal);
+  }
+  #result-panel.show{ display:block; }
+  #result-panel h3{
+    font-family:'Fraunces', serif; font-size:18px; margin:0 0 8px; color:var(--ink);
+  }
+  #result-panel p{ font-size:14px; color:var(--ink-soft); margin:0 0 18px; }
+  .result-actions{ display:flex; flex-wrap:wrap; gap:10px; }
+  .btn-secondary{
+    background:transparent; color:var(--teal-deep); border:1px solid var(--teal-deep) !important;
+    font-size:14px; padding:10px 18px;
+  }
+  .btn-secondary:hover{ background:var(--teal-deep); color:#0A130F; }
+
+  footer{
+    max-width:760px; margin:0 auto; padding:0 24px 60px;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-track"><div id="progress-fill"></div></div>
+
+<header class="hero">
+  <p class="eyebrow">Mestrado Profissional em Ensino em Ciências da Saúde e do Meio Ambiente</p>
+  <h1>Da ideia acadêmica ao protótipo funcional</h1>
+  <p class="lede">Este formulário organiza sua ideia em um diagnóstico estruturado — a base para transformá-la em um produto educacional digital (app, plataforma, chatbot, simulação ou jogo). Leva cerca de 10–15 minutos.</p>
+
+  <svg class="pulse-leaf" viewBox="0 0 420 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0,22 L60,22 L72,6 L84,38 L96,22 L120,22 L132,14 L142,22 L210,22"/>
+    <path class="vein" d="M210,22 C240,22 250,10 270,10 C290,10 295,22 320,22 C345,22 350,34 375,34 C395,34 400,22 420,22"/>
+    <path class="vein" d="M255,15 L262,9 M280,13 L286,7 M300,17 L308,23 M320,20 L328,26 M345,28 L353,22 M365,30 L373,24" stroke-width="0.9"/>
+  </svg>
+
+  <p class="meta-line">Diagnóstico inicial &nbsp;·&nbsp; Sem cadastro &nbsp;·&nbsp; Ao final, você baixa suas respostas e me envia o arquivo</p>
+</header>
+
+<form id="onboarding-form">
+
+  <section class="block">
+    <div class="block-head"><span class="block-num">00</span><h2 class="block-title">Seus dados</h2></div>
+    <div class="field row-2">
+      <div>
+        <label class="q" for="p-nome">Seu nome completo</label>
+        <input type="text" id="p-nome" name="Nome completo" required>
+      </div>
+      <div>
+        <label class="q" for="p-contato">E-mail ou WhatsApp para retorno</label>
+        <input type="text" id="p-contato" name="Contato" required>
+      </div>
+    </div>
+    <div class="field">
+      <label class="q">Qual seu vínculo com o programa?</label>
+      <fieldset class="options">
+        <label class="opt"><input type="radio" name="Vínculo" value="Estudante de mestrado"> Estudante de mestrado</label>
+        <label class="opt"><input type="radio" name="Vínculo" value="Docente / orientador"> Docente / orientador</label>
+        <label class="opt"><input type="radio" name="Vínculo" value="Pesquisador colaborador"> Pesquisador colaborador</label>
+        <label class="opt"><input type="radio" name="Vínculo" value="Outro"> Outro</label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="block-num">01</span><h2 class="block-title">Identificação do projeto</h2></div>
+    <div class="field">
+      <label class="q" for="q1">Nome (ou nome provisório) da sua ideia</label>
+      <input type="text" id="q1" name="Nome da ideia" required>
+    </div>
+    <div class="field">
+      <label class="q" for="q2">Área do conhecimento</label>
+      <input type="text" id="q2" name="Área do conhecimento" placeholder="ex: geriatria, neurologia, saúde ambiental, educação básica..." required>
+    </div>
+    <div class="field">
+      <label class="q" for="q2b">Está vinculada a alguma linha de pesquisa do programa? <span class="hint">(opcional)</span></label>
+      <input type="text" id="q2b" name="Linha de pesquisa">
+    </div>
+    <div class="field">
+      <label class="q">Nível educacional do público</label>
+      <fieldset class="options">
+        <label class="opt"><input type="checkbox" name="Nível educacional" value="Graduação"> Graduação</label>
+        <label class="opt"><input type="checkbox" name="Nível educacional" value="Pós-graduação / Mestrado / Doutorado"> Pós-graduação / Mestrado / Doutorado</label>
+        <label class="opt"><input type="checkbox" name="Nível educacional" value="Ensino técnico"> Ensino técnico</label>
+        <label class="opt"><input type="checkbox" name="Nível educacional" value="EAD"> EAD</label>
+        <label class="opt"><input type="checkbox" name="Nível educacional" value="Educação continuada em saúde"> Educação continuada em saúde</label>
+        <label class="opt">
+          <input type="checkbox" name="Nível educacional" value="Outro" data-reveals="q3-outro">
+          <span style="width:100%">Outro
+            <input type="text" class="opt-inline-input" id="q3-outro" name="Nível educacional (outro)" style="display:none">
+          </span>
+        </label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="block-num">02</span><h2 class="block-title">O problema educacional</h2></div>
+    <div class="field">
+      <label class="q" for="q4">Qual problema você quer resolver com esse projeto?</label>
+      <textarea id="q4" name="Problema a resolver" required></textarea>
+    </div>
+    <div class="field">
+      <label class="q" for="q5">O que hoje falha no ensino ou na prática desse tema?<span class="hint">O que existe é insuficiente, desatualizado, pouco acessível, caro, difícil de aplicar?</span></label>
+      <textarea id="q5" name="Falha atual no ensino"></textarea>
+    </div>
+    <div class="field">
+      <label class="q" for="q6">Quem mais sofre com esse problema hoje?</label>
+      <textarea id="q6" name="Quem sofre com o problema"></textarea>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="block-num">03</span><h2 class="block-title">Público-alvo</h2></div>
+    <div class="field">
+      <label class="q">Quem vai usar o produto?</label>
+      <fieldset class="options">
+        <label class="opt"><input type="checkbox" name="Público-alvo" value="Estudante"> Estudante</label>
+        <label class="opt"><input type="checkbox" name="Público-alvo" value="Professor"> Professor</label>
+        <label class="opt"><input type="checkbox" name="Público-alvo" value="Paciente"> Paciente</label>
+        <label class="opt"><input type="checkbox" name="Público-alvo" value="Profissional já formado"> Profissional já formado</label>
+        <label class="opt">
+          <input type="checkbox" name="Público-alvo" value="Outro" data-reveals="q7-outro">
+          <span style="width:100%">Outro
+            <input type="text" class="opt-inline-input" id="q7-outro" name="Público-alvo (outro)" style="display:none">
+          </span>
+        </label>
+      </fieldset>
+    </div>
+    <div class="field">
+      <label class="q" for="q8">Qual o nível de conhecimento prévio desse público sobre o tema?</label>
+      <textarea id="q8" name="Conhecimento prévio do público"></textarea>
+    </div>
+    <div class="field">
+      <label class="q" for="q9">Em que contexto essa pessoa vai usar o produto?<span class="hint">sala de aula, hospital, estudo individual, plantão, empresa...</span></label>
+      <textarea id="q9" name="Contexto de uso"></textarea>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="block-num">04</span><h2 class="block-title">Objetivo de aprendizagem</h2></div>
+    <div class="field">
+      <label class="q" for="q10">O que a pessoa deve saber ou conseguir fazer depois de usar o produto?</label>
+      <textarea id="q10" name="Objetivo de aprendizagem" required></textarea>
+    </div>
+    <div class="field">
+      <label class="q">Isso é mais...</label>
+      <fieldset class="options">
+        <label class="opt"><input type="radio" name="Tipo de aprendizado" value="Aprendizado teórico"> Aprendizado teórico</label>
+        <label class="opt"><input type="radio" name="Tipo de aprendizado" value="Prática / treino de habilidade"> Prática / treino de habilidade</label>
+        <label class="opt"><input type="radio" name="Tipo de aprendizado" value="Tomada de decisão"> Tomada de decisão</label>
+        <label class="opt"><input type="radio" name="Tipo de aprendizado" value="Simulação de situação real"> Simulação de situação real</label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="block-num">05</span><h2 class="block-title">Formato da solução</h2></div>
+    <p class="block-sub">Marque o que mais se aproxima do que você imagina.</p>
+    <div class="field">
+      <fieldset class="options">
+        <label class="opt"><input type="checkbox" name="Formato" value="App educacional"> App educacional</label>
+        <label class="opt"><input type="checkbox" name="Formato" value="Plataforma web"> Plataforma web</label>
+        <label class="opt"><input type="checkbox" name="Formato" value="Chatbot com IA tutor"> Chatbot com IA tutor</label>
+        <label class="opt"><input type="checkbox" name="Formato" value="Simulação interativa"> Simulação interativa</label>
+        <label class="opt"><input type="checkbox" name="Formato" value="Jogo educativo"> Jogo educativo</label>
+        <label class="opt"><input type="checkbox" name="Formato" value="Curso estruturado"> Curso estruturado</label>
+        <label class="opt">
+          <input type="checkbox" name="Formato" value="Outro" data-reveals="q11-outro">
+          <span style="width:100%">Outro
+            <input type="text" class="opt-inline-input" id="q11-outro" name="Formato (outro)" style="display:none">
+          </span>
+        </label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="block-num">06</span><h2 class="block-title">Experiência ideal do usuário</h2></div>
+    <div class="field">
+      <label class="q" for="q12">Como você imagina que a pessoa vai interagir com o sistema?<span class="hint">ela conversa, ela lê, ela pratica, ela recebe alertas?</span></label>
+      <textarea id="q12" name="Interação com o sistema"></textarea>
+    </div>
+    <div class="field">
+      <label class="q" for="q13">Descreva uma "experiência perfeita" em 2 ou 3 passos simples.<span class="hint">ex: 1. entra → 2. responde um caso clínico → 3. recebe feedback</span></label>
+      <textarea id="q13" name="Experiência perfeita em passos"></textarea>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="block-num">07</span><h2 class="block-title">Conteúdo e dados</h2></div>
+    <div class="field">
+      <label class="q" for="q14">Já existe conteúdo pronto que pode ser usado?<span class="hint">slides, PDFs, artigos, protocolos, apostilas, vídeos</span></label>
+      <textarea id="q14" name="Conteúdo já existente"></textarea>
+    </div>
+    <div class="field">
+      <label class="q">Esse conteúdo pode virar uma base de conhecimento para uma IA responder perguntas ou gerar exercícios?</label>
+      <fieldset class="options">
+        <label class="opt"><input type="radio" name="Conteúdo vira base de IA" value="Sim"> Sim</label>
+        <label class="opt"><input type="radio" name="Conteúdo vira base de IA" value="Não"> Não</label>
+        <label class="opt"><input type="radio" name="Conteúdo vira base de IA" value="Não sei"> Não sei</label>
+      </fieldset>
+    </div>
+    <div class="field">
+      <label class="q">Esse conteúdo precisa de atualização constante?</label>
+      <fieldset class="options">
+        <label class="opt"><input type="radio" name="Precisa atualização constante" value="Sim"> Sim</label>
+        <label class="opt"><input type="radio" name="Precisa atualização constante" value="Não, é estável"> Não, é estável</label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="block-num">08</span><h2 class="block-title">Funcionalidades desejadas</h2></div>
+    <div class="field">
+      <fieldset class="options">
+        <label class="opt"><input type="checkbox" name="Funcionalidades" value="Quiz automático"> Quiz automático</label>
+        <label class="opt"><input type="checkbox" name="Funcionalidades" value="IA explicadora / tutor virtual"> IA explicadora / tutor virtual</label>
+        <label class="opt"><input type="checkbox" name="Funcionalidades" value="Simulação de casos reais"> Simulação de casos reais</label>
+        <label class="opt"><input type="checkbox" name="Funcionalidades" value="Correção automática"> Correção automática</label>
+        <label class="opt"><input type="checkbox" name="Funcionalidades" value="Relatórios de desempenho"> Relatórios de desempenho</label>
+        <label class="opt"><input type="checkbox" name="Funcionalidades" value="Gamificação"> Gamificação</label>
+        <label class="opt">
+          <input type="checkbox" name="Funcionalidades" value="Outro" data-reveals="q15-outro">
+          <span style="width:100%">Outro
+            <input type="text" class="opt-inline-input" id="q15-outro" name="Funcionalidades (outro)" style="display:none">
+          </span>
+        </label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="block-num">09</span><h2 class="block-title">Restrições</h2></div>
+    <div class="field row-2">
+      <div>
+        <label class="q" for="q16">Prazo esperado para uma primeira versão</label>
+        <input type="text" id="q16" name="Prazo esperado" placeholder="ex: 1 mês">
+      </div>
+      <div>
+        <label class="q">Orçamento disponível</label>
+        <fieldset class="options">
+          <label class="opt"><input type="radio" name="Orçamento" value="Baixo"> Baixo</label>
+          <label class="opt"><input type="radio" name="Orçamento" value="Médio"> Médio</label>
+          <label class="opt"><input type="radio" name="Orçamento" value="Alto"> Alto</label>
+          <label class="opt"><input type="radio" name="Orçamento" value="Indefinido"> Indefinido</label>
+        </fieldset>
+      </div>
+    </div>
+    <div class="field">
+      <label class="q" for="q17">Existe alguma limitação institucional, ética ou de comitê de pesquisa a respeitar?<span class="hint">ex: dados de pacientes, LGPD, aprovação de CEP</span></label>
+      <textarea id="q17" name="Limitações éticas/institucionais"></textarea>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><span class="block-num">10</span><h2 class="block-title">Visão final</h2></div>
+    <div class="field">
+      <label class="q" for="q18">Se esse projeto der certo, o que muda de verdade no ensino desse tema?</label>
+      <textarea id="q18" name="O que muda se der certo"></textarea>
+    </div>
+    <div class="field">
+      <label class="q" for="q19">Descreva seu produto em uma frase</label>
+      <input type="text" id="q19" name="Produto em uma frase">
+    </div>
+  </section>
+
+  <div class="submit-zone">
+    <button type="submit" class="btn-primary">Salvar minhas respostas</button>
+    <p class="note">Nada é enviado automaticamente. Ao clicar, um arquivo com suas respostas é baixado no seu computador — depois é só me enviar por e-mail ou WhatsApp.</p>
+
+    <div id="result-panel">
+      <h3>Respostas salvas ✓</h3>
+      <p>O arquivo <strong id="filename-preview"></strong> foi baixado. Envie-o para mim por um dos canais abaixo.</p>
+      <div class="result-actions">
+        <button type="button" class="btn-secondary" id="btn-download-again">Baixar novamente</button>
+        <a class="btn-secondary" id="btn-whatsapp" href="#" target="_blank" rel="noopener" style="text-decoration:none; display:inline-flex; align-items:center;">Enviar aviso por WhatsApp</a>
+        <a class="btn-secondary" id="btn-email" href="#" style="text-decoration:none; display:inline-flex; align-items:center;">Enviar aviso por e-mail</a>
+      </div>
+    </div>
+  </div>
+
+</form>
+
+<footer>
+  MECSMA — Diagnóstico de Ideia Educacional · Este formulário não armazena dados em servidor.
+</footer>
+
+<script>
+  // ————— CONFIGURAÇÃO: edite antes do deploy —————
+  const CONTACT_EMAIL = "drnandonader@gmail.com";      // troque pelo seu e-mail
+  const CONTACT_WHATSAPP = "5524999960707";            // troque pelo seu número (DDI+DDD+numero, só dígitos)
+  // ————————————————————————————————————————————————
+
+  // revela campo "outro" ao marcar checkbox correspondente
+  document.querySelectorAll('[data-reveals]').forEach(cb=>{
+    cb.addEventListener('change', ()=>{
+      const target = document.getElementById(cb.dataset.reveals);
+      target.style.display = cb.checked ? 'block' : 'none';
+      if(!cb.checked) target.value = '';
+    });
+  });
+
+  // barra de progresso baseada no scroll dentro do form
+  const form = document.getElementById('onboarding-form');
+  const fill = document.getElementById('progress-fill');
+  function updateProgress(){
+    const rect = form.getBoundingClientRect();
+    const total = form.offsetHeight - window.innerHeight;
+    const scrolled = Math.min(Math.max(-rect.top, 0), total);
+    const pct = total > 0 ? (scrolled/total)*100 : 0;
+    fill.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  // monta o relatório em texto a partir das respostas
+  function buildReport(){
+    const data = new FormData(form);
+    const grouped = {};
+    for(const [key, value] of data.entries()){
+      if(!value) continue;
+      if(!grouped[key]) grouped[key] = [];
+      grouped[key].push(value);
+    }
+    const nomeIdeia = grouped['Nome da ideia'] ? grouped['Nome da ideia'][0] : 'sem-nome';
+    const linhas = [];
+    linhas.push('DIAGNÓSTICO DE IDEIA EDUCACIONAL');
+    linhas.push('Mestrado Profissional em Ensino em Ciências da Saúde e do Meio Ambiente');
+    linhas.push('Data: ' + new Date().toLocaleString('pt-BR'));
+    linhas.push('='.repeat(60));
+    linhas.push('');
+    for(const key in grouped){
+      linhas.push(key + ':');
+      linhas.push('  ' + grouped[key].join('; '));
+      linhas.push('');
+    }
+    return { text: linhas.join('\n'), nomeIdeia };
+  }
+
+  function slugify(str){
+    return str.toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'') || 'resposta';
+  }
+
+  let lastReport = null;
+
+  function downloadReport(report){
+    const blob = new Blob([report.text], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const filename = 'diagnostico-' + slugify(report.nomeIdeia) + '.txt';
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    return filename;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    lastReport = buildReport();
+    const filename = downloadReport(lastReport);
+
+    document.getElementById('filename-preview').textContent = filename;
+    const panel = document.getElementById('result-panel');
+    panel.classList.add('show');
+
+    const waText = encodeURIComponent('Oi! Acabei de preencher o diagnóstico de ideia do MECSMA e vou te enviar o arquivo ' + filename + ' em seguida.');
+    document.getElementById('btn-whatsapp').href = 'https://wa.me/' + CONTACT_WHATSAPP + '?text=' + waText;
+
+    const mailSubject = encodeURIComponent('Diagnóstico de ideia — ' + (lastReport.nomeIdeia || ''));
+    const mailBody = encodeURIComponent('Olá! Preenchi o formulário de diagnóstico de ideia.\n\nO arquivo ' + filename + ' foi baixado no meu computador — vou anexá-lo a este e-mail antes de enviar.');
+    document.getElementById('btn-email').href = 'mailto:' + CONTACT_EMAIL + '?subject=' + mailSubject + '&body=' + mailBody;
+
+    panel.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  document.getElementById('btn-download-again').addEventListener('click', function(){
+    if(lastReport) downloadReport(lastReport);
+  });
+</script>
+
+</body>
+</html>
